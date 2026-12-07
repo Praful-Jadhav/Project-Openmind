@@ -4,11 +4,12 @@ export class ConnectionRegistry {
   private readonly connections = new Map<string, Connection>();
 
   register(input: RegisterConnectionInput): Connection {
-    if (this.connections.has(input.id)) {
-      throw new Error(`Connection already exists: ${input.id}`);
+    const connection = createConnection(input);
+
+    if (this.connections.has(connection.id)) {
+      throw new Error(`Connection already exists: ${connection.id}`);
     }
 
-    const connection = createConnection(input);
     this.connections.set(connection.id, connection);
     return connection;
   }
