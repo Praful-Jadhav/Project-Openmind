@@ -21,8 +21,20 @@ test('rejects duplicate connection identifiers', () => {
 
   assert.throws(
     () => registry.register({ id: 'github', name: 'Another GitHub', provider: 'github' }),
-    /Connection already exists/,
+    /Connection already exists: github/,
   );
+});
+
+test('rejects duplicate identifiers after trimming whitespace', () => {
+  const registry = new ConnectionRegistry();
+  registry.register({ id: 'github', name: 'GitHub', provider: 'github' });
+
+  assert.throws(
+    () => registry.register({ id: ' github ', name: 'Another GitHub', provider: 'github' }),
+    /Connection already exists: github/,
+  );
+  assert.equal(registry.list().length, 1);
+  assert.equal(registry.get('github')?.name, 'GitHub');
 });
 
 test('filters connections by provider and capability', () => {
