@@ -19,18 +19,21 @@
 2. A second registration with ID ` github ` fails with `Connection already exists: github`.
 3. The failed duplicate registration does not replace the original record.
 4. The registry still contains exactly one connection after the rejected registration.
-5. Existing registry tests, the new regression test, TypeScript type-checking, and the repository's CI workflow pass on the reviewed PR revision.
+5. The repository test command, TypeScript type-checking, and GitHub Actions pass on the reviewed PR revision.
 
 ## Verification
 
 - Regression test added in `tests/connection-registry.test.ts`.
 - Source and test candidate revision: `f6c277ae380067bda5143f3ba9a9e49c5cf3cc66`.
-- Local test execution has not been performed through this GitHub-only workflow.
-- GitHub Actions verification on the PR head is **PENDING**. This packet must remain `IN_PROGRESS` until the exact PR revision has successful test and type-check results.
+- A temporary local harness compiled the domain/registry implementation with the repository's strict TypeScript compiler options; compilation passed.
+- Two Node runtime smoke tests passed: whitespace-normalized duplicate rejection with original-record preservation, and unchanged provider/capability filtering.
+- Full repository `npm test` and `npm run typecheck` were not completed: dependency installation timed out in this environment.
+- GitHub Actions and commit-status queries returned no run/status for the PR head at the time of review. CI remains **UNVERIFIED**, not passed.
+- This packet must remain `IN_PROGRESS` until the exact PR revision has successful repository-level test and type-check results.
 
 ## Validation
 
-The regression test checks both rejection of the normalized duplicate and preservation of the first registered record. This is code-level validation only; it does not establish production behavior or external integration reliability.
+The focused runtime checks cover the defect and a nearby existing behavior. They do not replace the repository's complete test suite or establish production behavior or external integration reliability.
 
 ## Privacy and security
 
@@ -55,4 +58,4 @@ git revert aaa1fdb6942807a20bce7c63d520f48c9bc41258
 
 ## Tested revision
 
-Pending GitHub Actions execution against the final pull-request head. Update this section with the exact verified SHA and run links before changing the packet status to `VERIFIED`.
+The focused harness exercised the source/test candidate revision `f6c277ae380067bda5143f3ba9a9e49c5cf3cc66`. The final PR head still requires a successful GitHub Actions run before this packet can be marked `VERIFIED`.
